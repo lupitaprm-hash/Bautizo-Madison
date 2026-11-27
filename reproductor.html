@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  color: #79505d;
+}
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 12px 22px;
+  background: #ead5da;
+  color: #79505d;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="player">
+  <button id="play">▶ Reproducir música</button>
+</div>
+
+<audio id="cancion" preload="none">
+  <source src="https://raw.githubusercontent.com/lupitaprm-hash/Bautizo-Madison/main/audio%20bautizo%20madi.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const audio = document.getElementById("cancion");
+const boton = document.getElementById("play");
+
+boton.addEventListener("click", async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+      boton.textContent = "⏸ Pausar música";
+    } catch (error) {
+      boton.textContent = "▶ Intentar reproducir";
+    }
+  } else {
+    audio.pause();
+    boton.textContent = "▶ Reproducir música";
+  }
+});
+
+audio.addEventListener("ended", () => {
+  boton.textContent = "▶ Reproducir música";
+});
+</script>
+
+</body>
+</html>
